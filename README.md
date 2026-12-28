@@ -1,9 +1,9 @@
-# 🧺 Miele Appliance Card `v2.0.0b1`
+# 🧺 Miele Appliance Card `v2.0.0b2`
 
 <!-- ha-marketplace:exclude-start -->
 <p align="left">
   <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="badges/hacs.svg" alt="MARKETPLACE / HACS: CUSTOM" height="28"></a>
-  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.0.0B1" height="28"></a>
+  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.0.0B2" height="28"></a>
   <a href="https://www.home-assistant.io/"><img src="badges/home_assistant.svg" alt="HOME ASSISTANT: 2026.9+" height="28"></a>
   <a href="https://www.home-assistant.io/integrations/miele/"><img src="badges/miele.svg" alt="MIELE: CORE & CUSTOM" height="28"></a>
   <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="https://img.shields.io/github/downloads/Eugen417/miele-appliance-card/total?style=for-the-badge&label=DOWNLOADS&color=2EA44F" alt="Downloads" height="28"></a>
@@ -35,8 +35,8 @@
 Поддерживает как официальную встроенную интеграцию **[Miele](https://www.home-assistant.io/integrations/miele/)** из ядра Home Assistant, так и кастомную интеграцию `miele` — все датчики, уровни TwinDos и кнопки запуска/остановки привязываются к выбранному прибору автоматически, независимо от языка интерфейса.
 
 ### ✨ Ключевые возможности `v2.0`
-* **3 режима отображения и свободное изменение размера в «Секциях»:**
-  * **Фото-корпус (`full`, по умолчанию):** реалистичный фасад машины с кольцом прогресса вокруг люка, плавно масштабируемый от `3` до `12` колонок дашборда (и регулировкой ширины корпуса `35–100%`).
+* **3 режима отображения и гибкое изменение размера всей карточки:**
+  * **Фото-корпус (`full`, по умолчанию):** реалистичный фасад машины с кольцом прогресса вокруг люка, свободный ресайз в «Секциях» (`2–12` колонок, `2+` строк), независимые настройки ширины/высоты всей карточки и размера изображения с автоматической подгонкой всех значков и шрифтов под реальный размер корпуса.
   * **Компактная плитка (`compact`):** однострочная панель с мини-кольцом прогресса, текущей фазой, таймером и кнопками управления.
   * **Умный режим (`smart`):** компактная строка, пока машина выключена, и автоматическое раскрытие полного корпуса при запуске стирки/сушки или уведомлении фильтра.
 * **Автоматическое определение прибора и датчиков:** выберите один базовый сенсор статуса — карточка сама определит тип машины и подтянет кнопки Старт / Стоп / Пауза / Питание, уровни TwinDos, расход воды и энергии.
@@ -67,8 +67,8 @@ Interactive dashboard card for **Miele W1 / T1** washing machines and tumble dry
 Works out of the box with both the official core **[Miele](https://www.home-assistant.io/integrations/miele/)** integration and the custom `miele` integration — all sensors, TwinDos levels, and Start / Stop / Pause / Power controls are matched to the selected device automatically regardless of your interface language.
 
 ### ✨ Highlights in `v2.0`
-* **3 Display Modes & Smooth Resizing in HA Sections (`3–12` columns):**
-  * **Photo Body (`full`, default):** realistic appliance facade with a dynamic progress ring around the door and adjustable body width (`35–100%`).
+* **3 Display Modes & Full Card/Image Resizing (`2–12` columns, `2+` rows):**
+  * **Photo Body (`full`, default):** realistic appliance facade with independent card width/height and image scale controls, plus automatic proportional scaling of all icons and labels to the rendered image size.
   * **Compact Tile (`compact`):** clean single-row tile with mini progress ring, active phase, remaining timer, and action buttons.
   * **Smart Mode (`smart`):** compact single row while idle, automatically expanding to the full appliance view when a cycle starts or a filter/fault alert triggers.
 * **Bundled Offline Assets (No `/local/miele/` folder needed):** optimized appliance images ship inside the Marketplace package (with a built-in vector silhouette fallback).

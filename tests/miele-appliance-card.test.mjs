@@ -111,7 +111,7 @@ function loadCardSandbox() {
   vm.createContext(ctx);
   vm.runInContext(
     CARD_SOURCE +
-      "\n;globalThis.__MIELE = { CARD_VERSION, I18N_KEYS, I18N, resolveLang, normalizeCustomLocaleUrl, sanitizeImageUrl, buildImageCandidates, resolveApplianceEntities, detectApplianceType, resolveApplianceTitle, formatTranslatedState, formatRemainingDuration, computeTemperatureColor, computeForecastColor, hasWatchedStatesChanged, captureWatchedSnapshot, isMieleApplianceStatusEntity, MieleApplianceCard, MieleApplianceCardEditor };",
+      "\n;globalThis.__MIELE = { CARD_VERSION, I18N_KEYS, I18N, resolveLang, normalizeCustomLocaleUrl, sanitizeImageUrl, buildImageCandidates, resolveApplianceEntities, detectApplianceType, resolveApplianceTitle, formatTranslatedState, formatRemainingDuration, computeTemperatureColor, computeForecastColor, computeFittedStageWidth, hasWatchedStatesChanged, captureWatchedSnapshot, isMieleApplianceStatusEntity, MieleApplianceCard, MieleApplianceCardEditor };",
     ctx
   );
   return ctx;
@@ -215,10 +215,10 @@ test("5. getStubConfig & setConfig never throw in an empty HA home (Card Picker 
     card.hass = emptyHass;
   });
   assert.equal(card._els.demoPill.hidden, false);
-  assert.deepEqual(toPlain(card.getGridOptions()), { columns: 6, min_columns: 3, max_columns: 12, rows: 6, min_rows: 3 });
+  assert.deepEqual(toPlain(card.getGridOptions()), { columns: 6, min_columns: 2, max_columns: 12, rows: 6, min_rows: 2 });
 
   card.setConfig({ ...stub, display_mode: "compact" });
-  assert.deepEqual(toPlain(card.getGridOptions()), { columns: 6, min_columns: 3, max_columns: 12, rows: 2, min_rows: 1 });
+  assert.deepEqual(toPlain(card.getGridOptions()), { columns: 6, min_columns: 2, max_columns: 12, rows: 2, min_rows: 1 });
 });
 
 test("6. HA 2026.11+ formatEntityName, Child Devices area inheritance & formatEntityState fallback", () => {
@@ -324,5 +324,30 @@ test("9. MieleApplianceCardEditor cleans legacy GitHub Raw image URL and resets 
   assert.equal(emitted.ring_x, undefined);
   assert.equal(emitted.ring_y, undefined);
   assert.equal(emitted.entity, "sensor.w1");
+});
+
+test("10. card_size, card_height & computeFittedStageWidth auto-scale icons/text to rendered image width", () => {
+  // Fit only by width (Masonry)
+  assert.equal(Math.round(M.computeFittedStageWidth({ availWidth: 400, availHeight: 200, bodyScalePct: 100, fitHeight: false })), 400);
+  assert.equal(Math.round(M.computeFittedStageWidth({ availWidth: 400, availHeight: 200, bodyScalePct: 60, fitHeight: false })), 240);
+
+  // Fit by both width and height (Sections rows / card_height) -> prevents bottom clipping
+  const fitted = M.computeFittedStageWidth({ availWidth: 500, availHeight: 250, bodyScalePct: 100, imgRatio: 0.7, fitHeight: true });
+  assert.equal(Math.round(fitted), 175);
+
+  const card = new M.MieleApplianceCard();
+  card.setConfig({ entity: "sensor.w1", card_size: 75, card_height: 300, card_width: 80 });
+  assert.equal(card.style._props["--miele-card-width"], "75%");
+  assert.equal(card.style._props["--miele-card-height"], "300px");
+  assert.equal(card.style._props["--miele-body-width"], "80%");
+
+  card.hass = { language: "ru", states: { "sensor.w1": { state: "off" } }, entities: {}, devices: {}, areas: {} };
+  card._els.stageOuter.clientWidth = 400;
+  card._els.stageOuter.clientHeight = 250;
+  card._syncStageMetrics();
+  assert.equal(card._els.card.getAttribute("data-fit-height"), "1");
+  // 250 * (769/1100) * 0.8 = 139.818... -> stagePx auto-updates icon & font sizing
+  assert.equal(card._els.stage.style._props["--miele-stage-width"], "139px");
+  assert.equal(card._els.stage.style._props["--miele-stage-px"], "139.8px");
 });
 
