@@ -1,5 +1,6 @@
 {
-  "name": "Miele Appliance Custom Card",
-  "render": true,
-  "filename": "miele-appliance-card.js"
+  "name": "Miele Appliance Card",
+  "filename": "miele-appliance-card.js",
+  "homeassistant": "2026.9.0"
 }
+

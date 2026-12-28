@@ -1,132 +1,127 @@
-<div align="center">
+# 🧺 Miele Appliance Card `v2.0.0b1`
 
-# 🧺 Miele Appliance Custom Card
-
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Eugen417/miele-appliance-card?style=for-the-badge)](https://github.com/Eugen417/miele-appliance-card/releases)
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-custom%20card-blue.svg?style=for-the-badge)](https://www.home-assistant.io/)
+<!-- ha-marketplace:exclude-start -->
+<p align="left">
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="badges/hacs.svg" alt="MARKETPLACE / HACS: CUSTOM" height="28"></a>
+  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.0.0B1" height="28"></a>
+  <a href="https://www.home-assistant.io/"><img src="badges/home_assistant.svg" alt="HOME ASSISTANT: 2026.9+" height="28"></a>
+  <a href="https://www.home-assistant.io/integrations/miele/"><img src="badges/miele.svg" alt="MIELE: CORE & CUSTOM" height="28"></a>
+  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="https://img.shields.io/github/downloads/Eugen417/miele-appliance-card/total?style=for-the-badge&label=DOWNLOADS&color=2EA44F" alt="Downloads" height="28"></a>
+  <a href="LICENSE"><img src="badges/license.svg" alt="LICENSE: MIT" height="28"></a>
+</p>
+<!-- ha-marketplace:exclude-end -->
 
 [🇷🇺 Русский](#-русский) | [🇬🇧 English](#-english) | [🇩🇪 Deutsch](#-deutsch)
 
-</div>
-
 ---
 
-## 🇬🇧 English
-
-Interactive custom card for Miele washing and drying machines (W1/T1 models) with a built-in visual editor right in Home Assistant!
-
-### ✨ Features
-* **No YAML:** Full GUI configuration for colors, scales, and coordinates.
-* **Smart UI:** Automatically adapts to a washer (shows TwinDos, Water) or a dryer (shows filter).
-* **Progress Ring:** Dynamic wash progress ring around the door with adjustable coordinates and size.
-* **Multilingual:** Built-in RU, EN, and DE support (selected automatically or manually).
-* **Custom Sensors:** Support for any non-standard sensors via entity search in the editor.
-
-### 📸 Gallery
+### 📸 Галерея / Gallery
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/29341433-ca36-4ca4-9977-08c9b2eead91" alt="Drying machine" width="300" />
+  <img src="https://github.com/user-attachments/assets/29341433-ca36-4ca4-9977-08c9b2eead91" alt="Miele T1 Dryer Active" width="300" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/cc5950b1-ae12-4361-9c6a-acf60bd06a51" alt="Drying machine" width="300" />
+  <img src="https://github.com/user-attachments/assets/cc5950b1-ae12-4361-9c6a-acf60bd06a51" alt="Miele Filter Alert" width="300" />
 </p>
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/94deb7b8-79f9-4da6-873d-b5f7e0752e4e" alt="Card Visual Editor" width="600" />
+  <img src="https://github.com/user-attachments/assets/94deb7b8-79f9-4da6-873d-b5f7e0752e4e" alt="Miele Card Visual Editor" width="620" />
 </p>
-
-### 🚀 Installation via HACS (Recommended)
-
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
-
-1. Open **HACS** -> **Frontend**.
-2. Click the 3 dots in the top right corner -> **Custom repositories**.
-3. Paste the link to this repository: `https://github.com/Eugen417/miele-appliance-card`, select the **Lovelace** category, and click Add.
-4. Find the card in HACS search and click **Download**.
-
-### 🖼 Image Configuration (Important!)
-By default, the card uses images directly from GitHub. To prevent the card from breaking if offline, it is recommended to save them locally:
-
-1. Create a `miele` folder at `config/www/miele/`.
-2. Download `washer.webp` and `dryer.webp` from this repository (or use your own).
-3. Place them in the folder.
-4. In the card settings, specify the local path to the image: `/local/miele/washer.webp` (or `dryer.webp`).
-
-### 🏁 Final Steps
-1. Clear your browser cache (`Ctrl + F5`).
-2. Go to your dashboard, enter edit mode, click "Add Card," and search for **Miele Appliance**.
 
 ---
 
 ## 🇷🇺 Русский
 
-Интерактивная кастомная карточка для стиральных и сушильных машин Miele (модели W1/T1) со встроенным визуальным редактором прямо в Home Assistant!
+Интерактивная карточка для стиральных и сушильных машин **Miele (серии W1 / T1)** в **Home Assistant 2026.9+** с полным визуальным редактором настроек.
 
-### ✨ Возможности
-* **Никакого YAML:** Полная настройка цветов, масштабов и координат через удобный визуальный интерфейс (GUI).
-* **Умный интерфейс:** Автоматически подстраивается под стиральную (показывает TwinDos, Воду) или сушильную машину (показывает фильтр).
-* **Кольцо прогресса:** Динамическая индикация прогресса стирки вокруг люка с возможностью изменения координат и размера кольца.
-* **Мультиязычность:** Встроена поддержка русского, английского и немецкого языков (выбирается автоматически или вручную).
-* **Кастомные сенсоры:** Поддержка любых нестандартных сенсоров через поиск сущностей в редакторе.
+Поддерживает как официальную встроенную интеграцию **[Miele](https://www.home-assistant.io/integrations/miele/)** из ядра Home Assistant, так и кастомную интеграцию `miele` — все датчики, уровни TwinDos и кнопки запуска/остановки привязываются к выбранному прибору автоматически, независимо от языка интерфейса.
 
-### 🚀 Установка через HACS (Рекомендуется)
+### ✨ Ключевые возможности `v2.0`
+* **3 режима отображения и свободное изменение размера в «Секциях»:**
+  * **Фото-корпус (`full`, по умолчанию):** реалистичный фасад машины с кольцом прогресса вокруг люка, плавно масштабируемый от `3` до `12` колонок дашборда (и регулировкой ширины корпуса `35–100%`).
+  * **Компактная плитка (`compact`):** однострочная панель с мини-кольцом прогресса, текущей фазой, таймером и кнопками управления.
+  * **Умный режим (`smart`):** компактная строка, пока машина выключена, и автоматическое раскрытие полного корпуса при запуске стирки/сушки или уведомлении фильтра.
+* **Автоматическое определение прибора и датчиков:** выберите один базовый сенсор статуса — карточка сама определит тип машины и подтянет кнопки Старт / Стоп / Пауза / Питание, уровни TwinDos, расход воды и энергии.
+* **Встроенные локальные изображения (без `/local/miele/`):** оптимизированные изображения корпусов входят в пакет карточки (со встроенным офлайн-силуэтом). Создавать папку `/config/www/miele/` вручную не нужно.
+* **Защита от случайных нажатий:** опция двухшагового подтверждения для кнопок **Питание** и **Стоп** во время работы программы.
+* **Мультиязычность и свои переводы:** встроенные словари `RU`, `EN`, `DE` + подключение своего файла `/local/<lang>.json`.
 
+<!-- ha-marketplace:exclude-start -->
+### 🚀 Установка через Маркетплейс Home Assistant
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
 
-1. Откройте **HACS** -> **Frontend**.
-2. Нажмите 3 точки в правом верхнем углу -> **Custom repositories (Пользовательские репозитории)**.
-3. Вставьте ссылку на этот репозиторий: `https://github.com/Eugen417/miele-appliance-card`, выберите категорию **Lovelace** и нажмите Добавить.
-4. Найдите карточку в поиске HACS и нажмите **Скачать**.
+1. Откройте **Настройки → Маркетплейс** (*Settings → Marketplace*).
+2. Если репозиторий ещё не добавлен: нажмите **⋮** → **Пользовательские репозитории**, укажите `https://github.com/Eugen417/miele-appliance-card` (категория **Панель управления / Dashboard**) и нажмите **Добавить**.
+3. Найдите **Miele Appliance Card**, откройте карточку и нажмите **Установить**.
+4. На панели управления нажмите **Изменить** → **Добавить карточку** → выберите **Техника Miele**.
 
-### 🖼 Настройка картинок (Важно!)
-По умолчанию в карточке используются изображения по ссылкам с GitHub. Чтобы карточка не сломалась при отсутствии интернета, рекомендуется сохранить их локально:
+### 👻 Обновление с `v1.x` и устранение предупреждения Spook (`/local/miele/`)
+После обновления на `v2.0+` очистите поле **«Своя картинка корпуса»** в настройках карточки (оставьте пустым), перенесите резервные `.yaml`-файлы за пределы публичной `/config/www/` и **удалите папку `/config/www/miele/`** — предупреждение Spook исчезнет автоматически.
+<!-- ha-marketplace:exclude-end -->
 
-1. Создайте папку `miele` по пути `config/www/miele/`.
-2. Скачайте картинки `washer.webp` и `dryer.webp` из этого репозитория (или используйте свои).
-3. Положите их в созданную папку. 
-4. В настройках карточки укажите локальный путь к изображению: `/local/miele/washer.webp` (или `dryer.webp`).
+---
 
-### 🏁 Финал
-1. Очистите кэш браузера (`Ctrl + F5`).
-2. Зайдите на дашборд, перейдите в режим редактирования, нажмите "Добавить карточку" и найдите **Miele Appliance**.
+## 🇬🇧 English
+
+Interactive dashboard card for **Miele W1 / T1** washing machines and tumble dryers in **Home Assistant 2026.9+** with a full visual configuration editor.
+
+Works out of the box with both the official core **[Miele](https://www.home-assistant.io/integrations/miele/)** integration and the custom `miele` integration — all sensors, TwinDos levels, and Start / Stop / Pause / Power controls are matched to the selected device automatically regardless of your interface language.
+
+### ✨ Highlights in `v2.0`
+* **3 Display Modes & Smooth Resizing in HA Sections (`3–12` columns):**
+  * **Photo Body (`full`, default):** realistic appliance facade with a dynamic progress ring around the door and adjustable body width (`35–100%`).
+  * **Compact Tile (`compact`):** clean single-row tile with mini progress ring, active phase, remaining timer, and action buttons.
+  * **Smart Mode (`smart`):** compact single row while idle, automatically expanding to the full appliance view when a cycle starts or a filter/fault alert triggers.
+* **Bundled Offline Assets (No `/local/miele/` folder needed):** optimized appliance images ship inside the Marketplace package (with a built-in vector silhouette fallback).
+* **Accidental Tap Protection:** optional two-tap confirmation for **Power** and **Stop** while a program is running.
+* **Multilingual & Custom Translations:** built-in `EN`, `RU`, `DE` packs plus 1-minute custom `/local/<lang>.json` support based on [`locales/en.json`](locales/en.json).
+
+<!-- ha-marketplace:exclude-start -->
+### 🚀 Installation via Home Assistant Marketplace
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
+
+1. Open **Settings → Marketplace**.
+2. If not yet listed: open the **⋮** menu → **Custom repositories**, paste `https://github.com/Eugen417/miele-appliance-card` (category **Dashboard**), and click **Add**.
+3. Search for **Miele Appliance Card**, open it, and click **Install**.
+4. Open your dashboard → **Edit** → **Add Card** → select **Miele Appliance**.
+
+### 👻 Upgrading from `v1.x` & Clearing Spook `/local/miele/` Warnings
+Clear the **Custom Body Image URL** field in card settings (leave it empty to use the bundled package image), move any backup `.yaml` files out of `/config/www/`, and delete the `/config/www/miele/` folder — Spook will clear the warning automatically.
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
 ## 🇩🇪 Deutsch
 
-Interaktive benutzerdefinierte Karte für Miele Waschmaschinen und Trockner (W1/T1 Modelle) mit integriertem visuellen Editor direkt in Home Assistant!
+Interaktive Dashboard-Karte für **Miele W1 / T1** Waschmaschinen und Trockner ab **Home Assistant 2026.9+** mit vollständigem visuellen Editor.
 
-### ✨ Funktionen
-* **Kein YAML:** Vollständige GUI-Konfiguration für Farben, Skalierungen und Koordinaten.
-* **Intelligente Benutzeroberfläche:** Passt sich automatisch an eine Waschmaschine (zeigt TwinDos, Wasser) oder einen Trockner (zeigt Filter) an.
-* **Fortschrittsring:** Dynamischer Waschfortschrittsring um das Bullauge mit anpassbaren Koordinaten und Größe.
-* **Mehrsprachig:** Eingebaute Unterstützung für RU, EN und DE (automatisch oder manuell ausgewählt).
-* **Benutzerdefinierte Sensoren:** Unterstützung für beliebige nicht standardmäßige Sensoren über die Entitätssuche im Editor.
+Unterstützt sowohl die offizielle **[Miele](https://www.home-assistant.io/integrations/miele/)**-Kernintegration als auch die benutzerdefinierte `miele`-Integration — Sensoren, TwinDos-Füllstände sowie Start-, Stopp-, Pause- und Ein/Aus-Tasten werden automatisch zugeordnet.
 
-### 🚀 Installation über HACS (Empfohlen)
+### ✨ Funktionen in `v2.0`
+* **3 Anzeigemodi & freie Größenänderung in HA-Abschnitten (`3–12` Spalten):**
+  * **Miele Gehäuse (`full`, Standard):** realistische Geräteansicht mit Fortschrittsring um das Bullauge und einstellbarer Gehäusebreite (`35–100 %`).
+  * **Kompakte Kachel (`compact`):** einzeilige Übersicht mit Mini-Fortschrittsring, Programmphase, Restzeit und Steuertasten.
+  * **Smart-Modus (`smart`):** kompakt im ausgeschalteten Zustand, klappt im Betrieb oder bei einer Filter-/Störungsmeldung automatisch auf.
+* **Integrierte Offline-Bilder (kein `/local/miele/`-Ordner nötig):** optimierte Gerätebilder sind direkt im Paket enthalten.
+* **Schutz vor Fehleingaben:** optionale Bestätigung für **Ein/Aus** und **Stopp** während eines laufenden Programms.
+* **Mehrsprachig:** integrierte Sprachpakete für `DE`, `EN`, `RU` sowie eigene Sprachdateien über `/local/<lang>.json`.
 
+<!-- ha-marketplace:exclude-start -->
+### 🚀 Installation über den Home Assistant Marketplace
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Eugen417&repository=miele-appliance-card&category=plugin)
 
-1. Öffnen Sie **HACS** -> **Frontend**.
-2. Klicken Sie auf die 3 Punkte in der oberen rechten Ecke -> **Custom repositories**.
-3. Fügen Sie den Link zu diesem Repository ein: `https://github.com/Eugen417/miele-appliance-card`, wählen Sie die Kategorie **Lovelace** und klicken Sie auf Hinzufügen.
-4. Suchen Sie die Karte in der HACS-Suche und klicken Sie auf **Herunterladen**.
+1. Öffnen Sie **Einstellungen → Marketplace**.
+2. Falls noch nicht hinzugefügt: Menü **⋮** → **Benutzerdefinierte Repositories**, `https://github.com/Eugen417/miele-appliance-card` (Kategorie **Dashboard**) eintragen und **Hinzufügen** wählen.
+3. Suchen Sie nach **Miele Appliance Card**, öffnen Sie den Eintrag und klicken Sie auf **Installieren**.
+4. Im Dashboard auf **Bearbeiten** → **Karte hinzufügen** → **Miele Gerät** auswählen.
 
-### 🖼 Bildeinstellungen (Wichtig!)
-Standardmäßig verwendet die Karte Bilder direkt von GitHub. Damit die Karte nicht fehlerhaft angezeigt wird, falls sie offline ist, wird empfohlen, sie lokal zu speichern:
-
-1. Erstellen Sie einen Ordner `miele` unter `config/www/miele/`.
-2. Laden Sie `washer.webp` und `dryer.webp` aus diesem Repository herunter (oder verwenden Sie eigene).
-3. Legen Sie diese in den Ordner.
-4. Geben Sie in den Karteneinstellungen den lokalen Pfad zum Bild an: `/local/miele/washer.webp` (oder `dryer.webp`).
-
-### 🏁 Letzte Schritte
-1. Leeren Sie Ihren Browser-Cache (`Strg + F5`).
-2. Gehen Sie zu Ihrem Dashboard, wechseln Sie in den Bearbeitungsmodus, klicken Sie auf "Karte hinzufügen" und suchen Sie nach **Miele Appliance**.
+### 👻 Upgrade von `v1.x` & Spook-Warnung `/local/miele/` beheben
+Leeren Sie in den Karteneinstellungen das Feld **Eigenes Gehäusebild**, verschieben Sie eventuelle `.yaml`-Sicherungen aus `/config/www/` heraus und löschen Sie den Ordner `/config/www/miele/`.
+<!-- ha-marketplace:exclude-end -->
 
 ---
+
 <div align="center">
-  👨‍💻 Developed by <a href="https://github.com/Eugen417">Eugen417</a>
+  Developed by <a href="https://github.com/Eugen417">Eugen417</a>
 </div>

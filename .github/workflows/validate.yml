@@ -1,0 +1,74 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - dev
+  pull_request:
+    branches:
+      - main
+      - master
+      - dev
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  forgejo-validate:
+    name: Local Forgejo JS & i18n Validate
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (Forgejo)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SERVER_URL="${GITHUB_SERVER_URL/http:\/\/server:3000/http:\/\/192.168.1.9:3100}"
+          AUTH_URL=$(echo "$SERVER_URL" | sed "s#://#://oauth2:${GH_TOKEN}@#")
+          rm -rf ./* ./.[!.]* 2>/dev/null || true
+          git init .
+          git remote add origin "${AUTH_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout -f FETCH_HEAD
+
+      - name: Check JS Syntax, hacs.json, Locales & Unit Tests
+        run: |
+          node --check miele-appliance-card.js
+          node --check scripts/sync-locales.mjs
+          node --check tests/miele-appliance-card.test.mjs
+          node scripts/sync-locales.mjs --check
+          node tests/miele-appliance-card.test.mjs
+          node -e '
+            const fs = require("fs");
+            const assert = require("assert");
+            const hacs = JSON.parse(fs.readFileSync("hacs.json", "utf8"));
+            assert.strictEqual(hacs.filename, "miele-appliance-card.js");
+            assert.strictEqual(hacs.homeassistant, "2026.9.0");
+          '
+
+  js-validate:
+    name: JS & i18n Validation
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JS Syntax, hacs.json, Locales & Unit Tests
+        run: |
+          node --check miele-appliance-card.js
+          node --check scripts/sync-locales.mjs
+          node --check tests/miele-appliance-card.test.mjs
+          node scripts/sync-locales.mjs --check
+          node tests/miele-appliance-card.test.mjs
+          node -e 'JSON.parse(require("fs").readFileSync("hacs.json", "utf8"))'
+
+  hacs:
+    name: HACS Plugin Validation
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: plugin

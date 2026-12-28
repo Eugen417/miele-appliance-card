@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    name: Publish HACS & Marketplace Plugin Assets
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify JS syntax & Locale bundle parity
+        run: |
+          node --check miele-appliance-card.js
+          node scripts/sync-locales.mjs --check
+          node tests/miele-appliance-card.test.mjs
+
+      - name: Build Marketplace ZIP package (HA 2026.12+)
+        run: |
+          zip -9 miele-appliance-card.zip miele-appliance-card.js washer.avif dryer.avif LICENSE README.md
+
+      - name: Create GitHub Release with JS & ZIP Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            miele-appliance-card.js
+            miele-appliance-card.zip
+          prerelease: ${{ contains(github.ref_name, '-') || contains(github.ref_name, 'a') || contains(github.ref_name, 'b') || contains(github.ref_name, 'rc') }}
+          make_latest: ${{ (contains(github.ref_name, '-') || contains(github.ref_name, 'a') || contains(github.ref_name, 'b') || contains(github.ref_name, 'rc')) && 'false' || 'true' }}
+          generate_release_notes: true
