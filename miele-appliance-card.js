@@ -1,11 +1,11 @@
 /**
- * Miele Appliance Card v2.0.0b2
+ * Miele Appliance Card v2.0.0b3
  * Modern interactive Lovelace custom card for Miele W1 / T1 washing & drying machines.
  * Compatible with Home Assistant 2026.9+ / 2026.12+ (Core Miele & Custom Miele integrations).
  * License: MIT | Author: Eugen417
  */
 
-const CARD_VERSION = "2.0.0b2";
+const CARD_VERSION = "2.0.0b3";
 const DEFAULT_IMG_RATIO = 769 / 1100;
 const REPO_DOC_URL = "https://github.com/Eugen417/miele-appliance-card";
 const RAW_WASHER_FALLBACK = "https://raw.githubusercontent.com/Eugen417/miele-appliance-card/main/washer.webp";
@@ -38,7 +38,7 @@ function buildFallbackApplianceSvgUri(isDryer) {
   const accent = isDryer ? "#38bdf8" : "#ff8c00";
   const badge = isDryer ? "T1" : "W1";
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1000">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000" viewBox="0 0 700 1000">` +
     `<defs>` +
     `<linearGradient id="body" x1="0" y1="0" x2="0" y2="1">` +
     `<stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#e2e8f0"/>` +
@@ -389,12 +389,12 @@ function buildImageCandidates(rawUrl, applianceType) {
   const isDryer = applianceType === "dryer";
   const baseName = isDryer ? "dryer" : "washer";
   const baseDir = MODULE_BASE_URL.endsWith("/") ? MODULE_BASE_URL : `${MODULE_BASE_URL}/`;
+  const ver = `?v=${CARD_VERSION}`;
 
   const builtInChain = [
-    `${baseDir}${baseName}.avif`,
-    `/local/community/miele-appliance-card/${baseName}.avif`,
-    `/hacsfiles/miele-appliance-card/${baseName}.avif`,
-    `${baseDir}${baseName}.webp`,
+    `${baseDir}${baseName}.webp${ver}`,
+    `/local/community/miele-appliance-card/${baseName}.webp${ver}`,
+    `/hacsfiles/miele-appliance-card/${baseName}.webp${ver}`,
     isDryer ? RAW_DRYER_FALLBACK : RAW_WASHER_FALLBACK,
     isDryer ? FALLBACK_DRYER_SVG_URI : FALLBACK_WASHER_SVG_URI
   ];
@@ -849,17 +849,18 @@ const CARD_CSS_BASE = `
   }
   ha-card {
     position: relative;
+    display: block;
     width: var(--miele-card-width, 100%);
     height: var(--miele-card-height, auto);
     margin-inline: auto;
-    display: flex;
-    flex-direction: column;
     box-sizing: border-box;
     overflow: hidden;
     border-radius: var(--ha-card-border-radius, var(--ha-border-radius-lg, 16px));
     transition: background 0.25s ease, border-color 0.25s ease;
   }
   ha-card[data-fit-height="1"] {
+    display: flex;
+    flex-direction: column;
     height: var(--miele-card-height, 100%);
   }
   ha-card[data-surface="transparent"] { background: transparent; border: none; box-shadow: none; }
@@ -916,13 +917,26 @@ const CARD_CSS_BASE = `
   .icon-pill-btn:hover { background: rgba(148, 163, 184, 0.28); }
   .icon-pill-btn:active { transform: scale(0.94); }
   .stage-outer {
-    width: 100%; box-sizing: border-box; flex: 1 1 auto; min-height: 0;
-    display: flex; align-items: center; justify-content: center;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  ha-card[data-fit-height="1"] .stage-outer {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .stage {
-    position: relative; width: var(--miele-stage-width, var(--miele-body-width, 100%)); max-width: 100%;
-    margin-inline: auto; container-type: inline-size; overflow: hidden;
-    border-radius: var(--ha-card-border-radius, 12px); user-select: none;
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--miele-stage-width, var(--miele-body-width, 100%));
+    max-width: 100%;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--ha-card-border-radius, 12px);
+    user-select: none;
     --miele-stage-px: 360px;
   }
   .stage ha-icon {
@@ -1135,6 +1149,7 @@ class MieleApplianceCard extends HTMLElement {
 
     const availW = e.stageOuter.clientWidth || e.stageOuter.getBoundingClientRect?.().width || 0;
     const availH = e.stageOuter.clientHeight || e.stageOuter.getBoundingClientRect?.().height || 0;
+    const canFitHeight = fitHeight && availH >= 100;
 
     if (availW > 0) {
       const targetW = computeFittedStageWidth({
@@ -1142,15 +1157,15 @@ class MieleApplianceCard extends HTMLElement {
         availHeight: availH,
         bodyScalePct: this.config?.card_width,
         imgRatio: this._imgRatio,
-        fitHeight
+        fitHeight: canFitHeight
       });
-      if (fitHeight && targetW > 0) {
+      if (canFitHeight && targetW > 0) {
         e.stage.style.setProperty("--miele-stage-width", `${Math.floor(targetW)}px`);
       } else if (typeof e.stage.style.removeProperty === "function") {
         e.stage.style.removeProperty("--miele-stage-width");
       }
       const renderedW = e.stage.getBoundingClientRect?.().width || targetW;
-      const stagePx = fitHeight ? targetW : renderedW || targetW;
+      const stagePx = canFitHeight ? targetW : renderedW || targetW;
       if (stagePx > 0) {
         e.stage.style.setProperty("--miele-stage-px", `${stagePx.toFixed(1)}px`);
       }

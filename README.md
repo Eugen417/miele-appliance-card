@@ -1,9 +1,9 @@
-# 🧺 Miele Appliance Card `v2.0.0b2`
+# 🧺 Miele Appliance Card `v2.0.0b3`
 
 <!-- ha-marketplace:exclude-start -->
 <p align="left">
   <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="badges/hacs.svg" alt="MARKETPLACE / HACS: CUSTOM" height="28"></a>
-  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.0.0B2" height="28"></a>
+  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.0.0B3" height="28"></a>
   <a href="https://www.home-assistant.io/"><img src="badges/home_assistant.svg" alt="HOME ASSISTANT: 2026.9+" height="28"></a>
   <a href="https://www.home-assistant.io/integrations/miele/"><img src="badges/miele.svg" alt="MIELE: CORE & CUSTOM" height="28"></a>
   <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="https://img.shields.io/github/downloads/Eugen417/miele-appliance-card/total?style=for-the-badge&label=DOWNLOADS&color=2EA44F" alt="Downloads" height="28"></a>

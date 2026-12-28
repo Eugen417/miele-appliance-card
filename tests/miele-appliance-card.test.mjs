@@ -194,7 +194,7 @@ test("4. XSS & image URL sanitization blocks unsafe protocols and migrates legac
   assert.ok(M.sanitizeImageUrl('//evil.example.com/a.webp', "dryer").startsWith("data:image/svg+xml"));
 
   const migrated = M.sanitizeImageUrl("https://raw.githubusercontent.com/Eugen417/miele-appliance-card/main/dryer.webp", "dryer");
-  assert.ok(migrated.endsWith("/dryer.avif"), `Expected local dryer.avif, got ${migrated}`);
+  assert.ok(migrated.includes("/dryer.webp?v="), `Expected local dryer.webp with version query, got ${migrated}`);
   assert.equal(M.sanitizeImageUrl("/local/custom/my_washer.webp", "washer"), "/local/custom/my_washer.webp");
 
   assert.equal(M.normalizeCustomLocaleUrl("/local/nl.json?v=2"), "/local/nl.json?v=2");
@@ -349,5 +349,20 @@ test("10. card_size, card_height & computeFittedStageWidth auto-scale icons/text
   // 250 * (769/1100) * 0.8 = 139.818... -> stagePx auto-updates icon & font sizing
   assert.equal(card._els.stage.style._props["--miele-stage-width"], "139px");
   assert.equal(card._els.stage.style._props["--miele-stage-px"], "139.8px");
+});
+
+test("11. Chrome compatibility: WebP local assets, no container-type flex collapse, and availH < 100 guard", () => {
+  assert.ok(!CARD_SOURCE.includes("container-type: inline-size"), "Must not use container-type: inline-size on flex stage");
+  const svgFallback = M.sanitizeImageUrl("javascript:alert(1)", "washer");
+  assert.ok(decodeURIComponent(svgFallback).includes('width="700" height="1000"'));
+
+  const card = new M.MieleApplianceCard();
+  card.setConfig({ entity: "sensor.w1", card_height: 300 });
+  card.hass = { language: "ru", states: { "sensor.w1": { state: "off" } }, entities: {}, devices: {}, areas: {} };
+  card._els.stageOuter.clientWidth = 420;
+  card._els.stageOuter.clientHeight = 20; // Transient pre-layout height must not collapse stage
+  card._syncStageMetrics();
+  assert.equal(card._els.stage.style._props["--miele-stage-width"], undefined);
+  assert.equal(card._els.stage.style._props["--miele-stage-px"], "420.0px");
 });
 

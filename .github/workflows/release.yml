@@ -23,7 +23,7 @@ jobs:
 
       - name: Build Marketplace ZIP package (HA 2026.12+)
         run: |
-          zip -9 miele-appliance-card.zip miele-appliance-card.js washer.avif dryer.avif LICENSE README.md
+          zip -9 miele-appliance-card.zip miele-appliance-card.js washer.webp dryer.webp LICENSE README.md
 
       - name: Create GitHub Release with JS & ZIP Assets
         uses: softprops/action-gh-release@v2
