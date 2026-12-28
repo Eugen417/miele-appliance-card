@@ -1,11 +1,11 @@
 /**
- * Miele Appliance Card v2.0.0b3
+ * Miele Appliance Card v2.0.0
  * Modern interactive Lovelace custom card for Miele W1 / T1 washing & drying machines.
  * Compatible with Home Assistant 2026.9+ / 2026.12+ (Core Miele & Custom Miele integrations).
  * License: MIT | Author: Eugen417
  */
 
-const CARD_VERSION = "2.0.0b3";
+const CARD_VERSION = "2.0.0";
 const DEFAULT_IMG_RATIO = 769 / 1100;
 const REPO_DOC_URL = "https://github.com/Eugen417/miele-appliance-card";
 const RAW_WASHER_FALLBACK = "https://raw.githubusercontent.com/Eugen417/miele-appliance-card/main/washer.webp";
