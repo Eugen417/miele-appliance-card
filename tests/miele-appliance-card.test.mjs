@@ -366,3 +366,49 @@ test("11. Chrome compatibility: WebP local assets, no container-type flex collap
   assert.equal(card._els.stage.style._props["--miele-stage-px"], "420.0px");
 });
 
+test("12. Washer-Dryer combo (WT1) auto-detection, drying_step + wash sensors, notification alert & unavailable TwinDos hiding", () => {
+  const hass = {
+    language: "ru",
+    entities: {
+      "sensor.wt1_status": { entity_id: "sensor.wt1_status", device_id: "dev_wt1", platform: "miele", translation_key: "status" },
+      "sensor.wt1_phase": { entity_id: "sensor.wt1_phase", device_id: "dev_wt1", platform: "miele", translation_key: "program_phase" },
+      "sensor.wt1_prog": { entity_id: "sensor.wt1_prog", device_id: "dev_wt1", platform: "miele", translation_key: "program_id" },
+      "sensor.wt1_temp": { entity_id: "sensor.wt1_temp", device_id: "dev_wt1", platform: "miele", translation_key: "target_temperature" },
+      "sensor.wt1_spin": { entity_id: "sensor.wt1_spin", device_id: "dev_wt1", platform: "miele", translation_key: "spin_speed" },
+      "sensor.wt1_water": { entity_id: "sensor.wt1_water", device_id: "dev_wt1", platform: "miele", translation_key: "water_consumption" },
+      "sensor.wt1_dry": { entity_id: "sensor.wt1_dry", device_id: "dev_wt1", platform: "miele", translation_key: "drying_step" },
+      "sensor.wt1_td1": { entity_id: "sensor.wt1_td1", device_id: "dev_wt1", platform: "miele", translation_key: "twin_dos_1_level" },
+      "sensor.wt1_td2": { entity_id: "sensor.wt1_td2", device_id: "dev_wt1", platform: "miele", translation_key: "twin_dos_2_level" },
+      "binary_sensor.wt1_notif": { entity_id: "binary_sensor.wt1_notif", device_id: "dev_wt1", platform: "miele", translation_key: "notification_active" }
+    },
+    devices: { dev_wt1: { id: "dev_wt1", name: "Стиральная машина с сушкой" } },
+    areas: {},
+    states: {
+      "sensor.wt1_status": { entity_id: "sensor.wt1_status", state: "in_use" },
+      "sensor.wt1_phase": { entity_id: "sensor.wt1_phase", state: "drying" },
+      "sensor.wt1_prog": { entity_id: "sensor.wt1_prog", state: "cottons" },
+      "sensor.wt1_temp": { entity_id: "sensor.wt1_temp", state: "40", attributes: { unit_of_measurement: "°C" } },
+      "sensor.wt1_spin": { entity_id: "sensor.wt1_spin", state: "1400" },
+      "sensor.wt1_water": { entity_id: "sensor.wt1_water", state: "24" },
+      "sensor.wt1_dry": { entity_id: "sensor.wt1_dry", state: "normal" },
+      "sensor.wt1_td1": { entity_id: "sensor.wt1_td1", state: "unavailable" },
+      "sensor.wt1_td2": { entity_id: "sensor.wt1_td2", state: "unavailable" },
+      "binary_sensor.wt1_notif": { entity_id: "binary_sensor.wt1_notif", state: "on" }
+    }
+  };
+
+  assert.equal(M.detectApplianceType(hass, "sensor.wt1_status", "auto"), "washer_dryer");
+
+  const card = new M.MieleApplianceCard();
+  card.setConfig({ entity: "sensor.wt1_status", appliance_type: "auto" });
+  card.hass = hass;
+
+  assert.equal(card._els.tempBtn.hidden, false);
+  assert.equal(card._els.speedBtn.hidden, false);
+  assert.equal(card._els.dryingBtn.hidden, false);
+  assert.equal(card._els.dryingBtn.textContent, "Нормальная");
+  assert.equal(card._els.twindosWrap.hidden, true);
+  assert.equal(card._els.alertBtn.hidden, false);
+  assert.equal(card._els.cmpIcon.getAttribute("icon"), "mdi:tumble-dryer");
+});
+

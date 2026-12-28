@@ -1,11 +1,11 @@
 /**
- * Miele Appliance Card v2.0.0
- * Modern interactive Lovelace custom card for Miele W1 / T1 washing & drying machines.
+ * Miele Appliance Card v2.1.0b1
+ * Modern interactive Lovelace custom card for Miele W1 / T1 / WT1 washing & drying machines.
  * Compatible with Home Assistant 2026.9+ / 2026.12+ (Core Miele & Custom Miele integrations).
  * License: MIT | Author: Eugen417
  */
 
-const CARD_VERSION = "2.0.0";
+const CARD_VERSION = "2.1.0b1";
 const DEFAULT_IMG_RATIO = 769 / 1100;
 const REPO_DOC_URL = "https://github.com/Eugen417/miele-appliance-card";
 const RAW_WASHER_FALLBACK = "https://raw.githubusercontent.com/Eugen417/miele-appliance-card/main/washer.webp";
@@ -192,6 +192,7 @@ const I18N_KEYS = [
   "ui.card_description",
   "ui.washer_default_title",
   "ui.dryer_default_title",
+  "ui.washer_dryer_default_title",
   "ui.phase1",
   "ui.phase2",
   "ui.clean_filter",
@@ -224,6 +225,7 @@ const I18N_KEYS = [
   "editor.type_auto",
   "editor.type_washer",
   "editor.type_dryer",
+  "editor.type_washer_dryer",
   "editor.display_mode",
   "editor.mode_full",
   "editor.mode_compact",
@@ -283,9 +285,9 @@ const I18N_KEYS = [
 ];
 
 const I18N_PACKS = {
-  ru: ["Русский","Экстра сухая","Под утюг 1","Под утюг 2","В гладилку","Нормальная","Нормальная плюс","Слегка влажная","Разглаживание","Остановлена","Предв. стирка","Основная стирка","Полоскание","Отжим","Слив","Защита от сминания","Охлаждение","Сушка","Завершено","Очистка","Освежить","В процессе","Выкл","Вкл","В работе","Завершено","Ошибка","Автостарт","FlexLoad активен","Остановка с водой","Ожидание","Прервана","Ожидание старта","Отключена","Пауза","Пауза","Запрограммирована","Сервис","Отложенный старт","Автоматическая+","Постельное белье","Холодный обдув","Теплый обдув","Восстановление хлопка","Хлопок Эко","Шторы","Темные джинсы","Пуховики","Тонкое белье","Первая стирка","Спортивная экипировка","Верхняя одежда","PowerFresh","Предварительная глажка","QuickPowerWash","Смыв ворса","Полоскание/Крахмал","SmartMatic","Крахмал","Обработка паром","Разглаживание паром","Мягкие игрушки","Освежить кроссовки","Нет программы","Деликатная","Хлопок","Легкая глажка","Шерсть","Шелк","Рубашки","Экспресс 20","Темные вещи","Джинсы","Верхняя одежда","Пропитка","Спортивная","Кроссовки","Пуховики","Подушки","Хлопок Гигиена","Eco 40-60","Слив / Отжим","Очистка машины","Шелк (ручная)","Пуховики","Эко","Экспресс","Джинсы (бережная)","Бережное разгл.","Большие подушки","Подушки (гигиена)","Быстрая гигиена","QuickPowerDry","Станд. подушки","Шерсть (ручная)","Автоматическая","Сушка в корзине","Сушка по времени","Техника Miele","Интерактивная карточка для стиральных и сушильных машин Miele (W1/T1)","Стиральная машина Miele","Сушильная машина Miele","ФАЗА 1","ФАЗА 2","Очистите фильтр!","Проверьте прибор!","ПРЕВЬЮ","Выберите устройство Miele в настройках","Сущность не найдена","Люк открыт","Люк закрыт","Машина в работе! Нажмите Питание ещё раз для выключения","Нажмите Стоп ещё раз для остановки программы","Прогноз воды: {0}%","Прогноз энергии: {0}%","мин","ч","об/мин","л","кВт·ч","Питание вкл/выкл","Запустить программу","Остановить программу","Пауза","Статус дверцы люка","Открыть подробности: {0}","Развернуть карточку","Свернуть в компактный вид","Основные настройки","Базовый сенсор статуса (Entity)","Тип прибора","Автоопределение","Стиральная машина","Сушильная машина","Режим отображения","Фото-корпус Miele (полный)","Компактная плитка (1 строка)","Умный (компакт в простое → полный в работе)","Язык карточки","Авто (язык Home Assistant)","Свой JSON-перевод (/local/lang.json)","Показывать шапку с названием и комнатой","Своё название прибора (необязательно)","Защита от случайного нажатия Питание/Стоп в работе","Дизайн, тема и масштаб","Тема подложки / компактной плитки","Авто (Светлая / Тёмная)","Светлое стекло","Тёмное стекло","Матовая (без размытия)","Прозрачная (только корпус)","Ширина всей карточки (%)","Высота карточки в px (пусто = авто)","Размер изображения внутри карточки (%)","Акцентный цвет (кольцо прогресса)","Масштаб значков (1.0 = 100%)","Масштаб текста (1.0 = 100%)","Своя картинка корпуса (пусто = встроенная офлайн)","Координаты элементов на корпусе (%)","Сбросить координаты по умолчанию","Размер кольца прогресса (%)","Кольцо прогресса X / Y","Текст барабана X / Y","Расход воды X / Y","Расход энергии X / Y","Кнопка Питание X / Y","Кнопка Старт/Стоп X / Y","Переопределение сенсоров и кнопок","Оставьте поля пустыми — карточка сама находит датчики и кнопки устройства Miele (официальная интеграция HA и кастомная).","Авто: {0}","Программа (sensor)","Фаза программы (sensor)","Оставшееся время (sensor)","Прошедшее время (sensor)","Питание (switch)","Кнопка Старт (button)","Кнопка Стоп (button)","Кнопка Пауза (button)","Люк / Дверца (binary_sensor)","Расход энергии (sensor)","Прогноз энергии % (sensor)","Обороты отжима (sensor)","Целевая температура (sensor)","Расход воды (sensor)","Прогноз воды % (sensor)","TwinDos Фаза 1 % (sensor)","TwinDos Фаза 2 % (sensor)","Степень сушки (sensor)","Ошибка прибора (binary_sensor)","Уведомление / Фильтр (binary_sensor)"],
-  en: ["English","Extra dry","Hand iron 1","Hand iron 2","Machine iron","Normal","Normal plus","Slightly dry","Smoothing","Stopped","Pre-wash","Main wash","Rinse","Spin","Drain","Anti-crease","Cooling down","Drying","Finished","Cleaning","Freshen up","Running","Off","On","In use","Finished","Failure","Auto start","FlexLoad active","Rinse hold","Idle","Interrupted","Waiting to start","Not connected","Paused","Pause","Programmed","Service","Delayed start","Automatic+","Bed linen","Cool air","Warm air","Cotton repair","Cottons Eco","Curtains","Dark jeans","Down-filled items","Easy care","First wash","Sport equipment","Outdoor garments","PowerFresh","Pre-ironing","QuickPowerWash","Rinse out lint","Separate rinse/starch","SmartMatic","Starch","Steam care","Steam smoothing","Stuffed toys","Trainers refresh","No program","Delicates","Cottons","Minimum iron","Woollens","Silks","Shirts","Express 20","Dark garments","Denim","Outerwear","Proofing","Sportswear","Trainers","Down duvets","Pillows","Cottons hygiene","Eco 40-60","Drain / Spin","Clean machine","Silks handcare","Downs duvets","Eco","Express","Gentle denim","Gentle smoothing","Large pillows","Pillows sanitize","Quick hygiene","QuickPowerDry","Standard pillows","Woollens handcare","Automatic","Basket program","Timed drying","Miele Appliance","Interactive card for Miele washing and drying machines (W1/T1)","Miele Washing Machine","Miele Tumble Dryer","PHASE 1","PHASE 2","Clean filter!","Check appliance!","PREVIEW","Select a Miele appliance in card settings","Entity not found","Door open","Door locked","Cycle active! Tap Power again to turn off","Tap Stop again to abort the program","Water forecast: {0}%","Energy forecast: {0}%","min","h","rpm","L","kWh","Toggle power","Start program","Stop program","Pause program","Door lock status","Open details: {0}","Expand card","Collapse to compact view","Basic Settings","Base Status Entity","Appliance Type","Auto-detect","Washing Machine","Tumble Dryer","Display Mode","Miele Photo Body (Full)","Compact Tile (1 Row)","Smart (Compact when idle → Full when active)","Card Language","Auto (Home Assistant language)","Custom Locale JSON (/local/lang.json)","Show header with device name & area","Custom title (optional)","Confirm Power/Stop while cycle is running","Design, Theme & Sizing","Surface / Compact Tile Theme","Auto (Light / Dark)","Light Glass","Dark Glass","Matte (No Blur)","Transparent (Body Only)","Card Width (%)","Card Height in px (empty = auto)","Image Size Inside Card (%)","Accent Color (Progress Ring)","Icon Scale (1.0 = 100%)","Text Scale (1.0 = 100%)","Custom Body Image URL (empty = built-in offline)","Element Coordinates on Body (%)","Reset Coordinates to Default","Progress Ring Size (%)","Progress Ring X / Y","Drum Text X / Y","Water Consumption X / Y","Energy Consumption X / Y","Power Button X / Y","Start/Stop Button X / Y","Sensor & Button Overrides","Leave blank for automatic discovery — the card auto-detects Miele device sensors and buttons (both HA Core & custom integration).","Auto: {0}","Program (sensor)","Program Phase (sensor)","Remaining Time (sensor)","Elapsed Time (sensor)","Power (switch)","Start Button (button)","Stop Button (button)","Pause Button (button)","Door Lock (binary_sensor)","Energy Consumption (sensor)","Energy Forecast % (sensor)","Spin Speed (sensor)","Target Temperature (sensor)","Water Consumption (sensor)","Water Forecast % (sensor)","TwinDos Phase 1 % (sensor)","TwinDos Phase 2 % (sensor)","Drying Step (sensor)","Problem / Fault (binary_sensor)","Notification / Filter (binary_sensor)"],
-  de: ["Deutsch","Extratrocken","Bügelfeucht 1","Bügelfeucht 2","Mangelfeucht","Normal","Normal plus","Leichtfeucht","Glätten","Gestoppt","Vorwäsche","Hauptwäsche","Spülen","Schleudern","Abpumpen","Knitterschutz","Abkühlen","Trocknen","Fertig","Reinigung","Auffrischen","In Betrieb","Aus","An","In Betrieb","Fertig","Fehler","Autostart","FlexLoad aktiv","Spülstopp","Leerlauf","Unterbrochen","Wartet auf Start","Nicht verbunden","Pausiert","Pause","Programmiert","Service","Startvorwahl","Automatic+","Bettwäsche","Lüften kalt","Lüften warm","Baumwolle reparieren","Baumwolle Eco","Gardinen","Dunkle Jeans","Daunen","Pflegeleicht","Neue Textilien","Sportausrüstung","Outdoor","PowerFresh","Vorbügeln","QuickPowerWash","Flusen ausspülen","Spülen/Stärken","SmartMatic","Stärken","Dampfpflege","Dampfglätten","Kuscheltiere","Sportschuhe auffrischen","Kein Programm","Feinwäsche","Baumwolle","Pflegeleicht","Wolle","Seide","Oberhemden","Express 20","Dunkles","Jeans","Outdoor","Imprägnieren","Sportwäsche","Sportschuhe","Daunendecken","Kopfkissen","Baumwolle Hygiene","Eco 40-60","Pumpen / Schleudern","Maschine reinigen","Seide Handpflege","Daunendecken","Eco","Express","Jeans schonend","Schonglätten","Große Kissen","Kissen Hygiene","Schnelle Hygiene","QuickPowerDry","Standardkissen","Wolle Handpflege","Automatic","Korbprogramm","Lüften zeitgewählt","Miele Gerät","Interaktive Karte für Miele Waschmaschinen und Trockner (W1/T1)","Miele Waschmaschine","Miele Trockner","PHASE 1","PHASE 2","Filter reinigen!","Gerät prüfen!","VORSCHAU","Miele-Gerät in den Einstellungen wählen","Entität nicht gefunden","Tür offen","Tür verriegelt","Programm läuft! Ein/Aus erneut tippen zum Ausschalten","Stopp erneut tippen, um das Programm abzubrechen","Wasserprognose: {0}%","Energieprognose: {0}%","Min.","Std.","U/min","L","kWh","Ein-/Ausschalten","Programm starten","Programm stoppen","Programm pausieren","Türstatus","Details öffnen: {0}","Karte aufklappen","In Kompaktansicht einklappen","Grundeinstellungen","Basis-Statusentität","Gerätetyp","Automatisch erkennen","Waschmaschine","Trockner","Anzeigemodus","Miele Gehäuse (Voll)","Kompakte Kachel (1 Zeile)","Smart (Kompakt im Leerlauf → Voll im Betrieb)","Kartensprache","Auto (Home Assistant Sprache)","Eigene Sprachdatei (/local/lang.json)","Kopfzeile mit Namen & Bereich anzeigen","Eigener Titel (optional)","Ein/Aus & Stopp im Betrieb bestätigen","Design, Thema & Größe","Oberflächen- / Kachelthema","Auto (Hell / Dunkel)","Helles Glas","Dunkles Glas","Matt (Ohne Unschärfe)","Transparent (Nur Gehäuse)","Kartenbreite (%)","Kartenhöhe in px (leer = automatisch)","Bildgröße in der Karte (%)","Akzentfarbe (Fortschrittsring)","Symbolmaßstab (1.0 = 100%)","Textmaßstab (1.0 = 100%)","Eigenes Gehäusebild (leer = integriert offline)","Elementkoordinaten auf dem Gehäuse (%)","Koordinaten zurücksetzen","Größe des Fortschrittsrings (%)","Fortschrittsring X / Y","Trommeltext X / Y","Wasserverbrauch X / Y","Energieverbrauch X / Y","Ein/Aus-Taste X / Y","Start/Stopp-Taste X / Y","Sensor- & Tastenüberschreibungen","Leer lassen für automatische Erkennung — Sensoren und Tasten des Miele-Geräts werden automatisch zugeordnet (HA Core & Custom).","Auto: {0}","Programm (sensor)","Programmphase (sensor)","Restzeit (sensor)","Verstrichene Zeit (sensor)","Ein/Aus (switch)","Start-Taste (button)","Stopp-Taste (button)","Pause-Taste (button)","Türkontakt (binary_sensor)","Energieverbrauch (sensor)","Energieprognose % (sensor)","Schleuderdrehzahl (sensor)","Zieltemperatur (sensor)","Wasserverbrauch (sensor)","Wasserprognose % (sensor)","TwinDos Phase 1 % (sensor)","TwinDos Phase 2 % (sensor)","Trockenstufe (sensor)","Störung (binary_sensor)","Hinweis / Filter (binary_sensor)"]
+  ru: ["Русский","Экстра сухая","Под утюг 1","Под утюг 2","В гладилку","Нормальная","Нормальная плюс","Слегка влажная","Разглаживание","Остановлена","Предв. стирка","Основная стирка","Полоскание","Отжим","Слив","Защита от сминания","Охлаждение","Сушка","Завершено","Очистка","Освежить","В процессе","Выкл","Вкл","В работе","Завершено","Ошибка","Автостарт","FlexLoad активен","Остановка с водой","Ожидание","Прервана","Ожидание старта","Отключена","Пауза","Пауза","Запрограммирована","Сервис","Отложенный старт","Автоматическая+","Постельное белье","Холодный обдув","Теплый обдув","Восстановление хлопка","Хлопок Эко","Шторы","Темные джинсы","Пуховики","Тонкое белье","Первая стирка","Спортивная экипировка","Верхняя одежда","PowerFresh","Предварительная глажка","QuickPowerWash","Смыв ворса","Полоскание/Крахмал","SmartMatic","Крахмал","Обработка паром","Разглаживание паром","Мягкие игрушки","Освежить кроссовки","Нет программы","Деликатная","Хлопок","Легкая глажка","Шерсть","Шелк","Рубашки","Экспресс 20","Темные вещи","Джинсы","Верхняя одежда","Пропитка","Спортивная","Кроссовки","Пуховики","Подушки","Хлопок Гигиена","Eco 40-60","Слив / Отжим","Очистка машины","Шелк (ручная)","Пуховики","Эко","Экспресс","Джинсы (бережная)","Бережное разгл.","Большие подушки","Подушки (гигиена)","Быстрая гигиена","QuickPowerDry","Станд. подушки","Шерсть (ручная)","Автоматическая","Сушка в корзине","Сушка по времени","Техника Miele","Интерактивная карточка для стиральных и сушильных машин Miele (W1/T1)","Стиральная машина Miele","Сушильная машина Miele","Стирально-сушильная машина Miele","ФАЗА 1","ФАЗА 2","Очистите фильтр!","Проверьте прибор!","ПРЕВЬЮ","Выберите устройство Miele в настройках","Сущность не найдена","Люк открыт","Люк закрыт","Машина в работе! Нажмите Питание ещё раз для выключения","Нажмите Стоп ещё раз для остановки программы","Прогноз воды: {0}%","Прогноз энергии: {0}%","мин","ч","об/мин","л","кВт·ч","Питание вкл/выкл","Запустить программу","Остановить программу","Пауза","Статус дверцы люка","Открыть подробности: {0}","Развернуть карточку","Свернуть в компактный вид","Основные настройки","Базовый сенсор статуса (Entity)","Тип прибора","Автоопределение","Стиральная машина","Сушильная машина","Стирально-сушильная машина","Режим отображения","Фото-корпус Miele (полный)","Компактная плитка (1 строка)","Умный (компакт в простое → полный в работе)","Язык карточки","Авто (язык Home Assistant)","Свой JSON-перевод (/local/lang.json)","Показывать шапку с названием и комнатой","Своё название прибора (необязательно)","Защита от случайного нажатия Питание/Стоп в работе","Дизайн, тема и масштаб","Тема подложки / компактной плитки","Авто (Светлая / Тёмная)","Светлое стекло","Тёмное стекло","Матовая (без размытия)","Прозрачная (только корпус)","Ширина всей карточки (%)","Высота карточки в px (пусто = авто)","Размер изображения внутри карточки (%)","Акцентный цвет (кольцо прогресса)","Масштаб значков (1.0 = 100%)","Масштаб текста (1.0 = 100%)","Своя картинка корпуса (пусто = встроенная офлайн)","Координаты элементов на корпусе (%)","Сбросить координаты по умолчанию","Размер кольца прогресса (%)","Кольцо прогресса X / Y","Текст барабана X / Y","Расход воды X / Y","Расход энергии X / Y","Кнопка Питание X / Y","Кнопка Старт/Стоп X / Y","Переопределение сенсоров и кнопок","Оставьте поля пустыми — карточка сама находит датчики и кнопки устройства Miele (официальная интеграция HA и кастомная).","Авто: {0}","Программа (sensor)","Фаза программы (sensor)","Оставшееся время (sensor)","Прошедшее время (sensor)","Питание (switch)","Кнопка Старт (button)","Кнопка Стоп (button)","Кнопка Пауза (button)","Люк / Дверца (binary_sensor)","Расход энергии (sensor)","Прогноз энергии % (sensor)","Обороты отжима (sensor)","Целевая температура (sensor)","Расход воды (sensor)","Прогноз воды % (sensor)","TwinDos Фаза 1 % (sensor)","TwinDos Фаза 2 % (sensor)","Степень сушки (sensor)","Ошибка прибора (binary_sensor)","Уведомление / Фильтр (binary_sensor)"],
+  en: ["English","Extra dry","Hand iron 1","Hand iron 2","Machine iron","Normal","Normal plus","Slightly dry","Smoothing","Stopped","Pre-wash","Main wash","Rinse","Spin","Drain","Anti-crease","Cooling down","Drying","Finished","Cleaning","Freshen up","Running","Off","On","In use","Finished","Failure","Auto start","FlexLoad active","Rinse hold","Idle","Interrupted","Waiting to start","Not connected","Paused","Pause","Programmed","Service","Delayed start","Automatic+","Bed linen","Cool air","Warm air","Cotton repair","Cottons Eco","Curtains","Dark jeans","Down-filled items","Easy care","First wash","Sport equipment","Outdoor garments","PowerFresh","Pre-ironing","QuickPowerWash","Rinse out lint","Separate rinse/starch","SmartMatic","Starch","Steam care","Steam smoothing","Stuffed toys","Trainers refresh","No program","Delicates","Cottons","Minimum iron","Woollens","Silks","Shirts","Express 20","Dark garments","Denim","Outerwear","Proofing","Sportswear","Trainers","Down duvets","Pillows","Cottons hygiene","Eco 40-60","Drain / Spin","Clean machine","Silks handcare","Downs duvets","Eco","Express","Gentle denim","Gentle smoothing","Large pillows","Pillows sanitize","Quick hygiene","QuickPowerDry","Standard pillows","Woollens handcare","Automatic","Basket program","Timed drying","Miele Appliance","Interactive card for Miele washing and drying machines (W1/T1)","Miele Washing Machine","Miele Tumble Dryer","Miele Washer-Dryer","PHASE 1","PHASE 2","Clean filter!","Check appliance!","PREVIEW","Select a Miele appliance in card settings","Entity not found","Door open","Door locked","Cycle active! Tap Power again to turn off","Tap Stop again to abort the program","Water forecast: {0}%","Energy forecast: {0}%","min","h","rpm","L","kWh","Toggle power","Start program","Stop program","Pause program","Door lock status","Open details: {0}","Expand card","Collapse to compact view","Basic Settings","Base Status Entity","Appliance Type","Auto-detect","Washing Machine","Tumble Dryer","Washer-Dryer (Combo)","Display Mode","Miele Photo Body (Full)","Compact Tile (1 Row)","Smart (Compact when idle → Full when active)","Card Language","Auto (Home Assistant language)","Custom Locale JSON (/local/lang.json)","Show header with device name & area","Custom title (optional)","Confirm Power/Stop while cycle is running","Design, Theme & Sizing","Surface / Compact Tile Theme","Auto (Light / Dark)","Light Glass","Dark Glass","Matte (No Blur)","Transparent (Body Only)","Card Width (%)","Card Height in px (empty = auto)","Image Size Inside Card (%)","Accent Color (Progress Ring)","Icon Scale (1.0 = 100%)","Text Scale (1.0 = 100%)","Custom Body Image URL (empty = built-in offline)","Element Coordinates on Body (%)","Reset Coordinates to Default","Progress Ring Size (%)","Progress Ring X / Y","Drum Text X / Y","Water Consumption X / Y","Energy Consumption X / Y","Power Button X / Y","Start/Stop Button X / Y","Sensor & Button Overrides","Leave blank for automatic discovery — the card auto-detects Miele device sensors and buttons (both HA Core & custom integration).","Auto: {0}","Program (sensor)","Program Phase (sensor)","Remaining Time (sensor)","Elapsed Time (sensor)","Power (switch)","Start Button (button)","Stop Button (button)","Pause Button (button)","Door Lock (binary_sensor)","Energy Consumption (sensor)","Energy Forecast % (sensor)","Spin Speed (sensor)","Target Temperature (sensor)","Water Consumption (sensor)","Water Forecast % (sensor)","TwinDos Phase 1 % (sensor)","TwinDos Phase 2 % (sensor)","Drying Step (sensor)","Problem / Fault (binary_sensor)","Notification / Filter (binary_sensor)"],
+  de: ["Deutsch","Extratrocken","Bügelfeucht 1","Bügelfeucht 2","Mangelfeucht","Normal","Normal plus","Leichtfeucht","Glätten","Gestoppt","Vorwäsche","Hauptwäsche","Spülen","Schleudern","Abpumpen","Knitterschutz","Abkühlen","Trocknen","Fertig","Reinigung","Auffrischen","In Betrieb","Aus","An","In Betrieb","Fertig","Fehler","Autostart","FlexLoad aktiv","Spülstopp","Leerlauf","Unterbrochen","Wartet auf Start","Nicht verbunden","Pausiert","Pause","Programmiert","Service","Startvorwahl","Automatic+","Bettwäsche","Lüften kalt","Lüften warm","Baumwolle reparieren","Baumwolle Eco","Gardinen","Dunkle Jeans","Daunen","Pflegeleicht","Neue Textilien","Sportausrüstung","Outdoor","PowerFresh","Vorbügeln","QuickPowerWash","Flusen ausspülen","Spülen/Stärken","SmartMatic","Stärken","Dampfpflege","Dampfglätten","Kuscheltiere","Sportschuhe auffrischen","Kein Programm","Feinwäsche","Baumwolle","Pflegeleicht","Wolle","Seide","Oberhemden","Express 20","Dunkles","Jeans","Outdoor","Imprägnieren","Sportwäsche","Sportschuhe","Daunendecken","Kopfkissen","Baumwolle Hygiene","Eco 40-60","Pumpen / Schleudern","Maschine reinigen","Seide Handpflege","Daunendecken","Eco","Express","Jeans schonend","Schonglätten","Große Kissen","Kissen Hygiene","Schnelle Hygiene","QuickPowerDry","Standardkissen","Wolle Handpflege","Automatic","Korbprogramm","Lüften zeitgewählt","Miele Gerät","Interaktive Karte für Miele Waschmaschinen und Trockner (W1/T1)","Miele Waschmaschine","Miele Trockner","Miele Waschtrockner","PHASE 1","PHASE 2","Filter reinigen!","Gerät prüfen!","VORSCHAU","Miele-Gerät in den Einstellungen wählen","Entität nicht gefunden","Tür offen","Tür verriegelt","Programm läuft! Ein/Aus erneut tippen zum Ausschalten","Stopp erneut tippen, um das Programm abzubrechen","Wasserprognose: {0}%","Energieprognose: {0}%","Min.","Std.","U/min","L","kWh","Ein-/Ausschalten","Programm starten","Programm stoppen","Programm pausieren","Türstatus","Details öffnen: {0}","Karte aufklappen","In Kompaktansicht einklappen","Grundeinstellungen","Basis-Statusentität","Gerätetyp","Automatisch erkennen","Waschmaschine","Trockner","Waschtrockner","Anzeigemodus","Miele Gehäuse (Voll)","Kompakte Kachel (1 Zeile)","Smart (Kompakt im Leerlauf → Voll im Betrieb)","Kartensprache","Auto (Home Assistant Sprache)","Eigene Sprachdatei (/local/lang.json)","Kopfzeile mit Namen & Bereich anzeigen","Eigener Titel (optional)","Ein/Aus & Stopp im Betrieb bestätigen","Design, Thema & Größe","Oberflächen- / Kachelthema","Auto (Hell / Dunkel)","Helles Glas","Dunkles Glas","Matt (Ohne Unschärfe)","Transparent (Nur Gehäuse)","Kartenbreite (%)","Kartenhöhe in px (leer = automatisch)","Bildgröße in der Karte (%)","Akzentfarbe (Fortschrittsring)","Symbolmaßstab (1.0 = 100%)","Textmaßstab (1.0 = 100%)","Eigenes Gehäusebild (leer = integriert offline)","Elementkoordinaten auf dem Gehäuse (%)","Koordinaten zurücksetzen","Größe des Fortschrittsrings (%)","Fortschrittsring X / Y","Trommeltext X / Y","Wasserverbrauch X / Y","Energieverbrauch X / Y","Ein/Aus-Taste X / Y","Start/Stopp-Taste X / Y","Sensor- & Tastenüberschreibungen","Leer lassen für automatische Erkennung — Sensoren und Tasten des Miele-Geräts werden automatisch zugeordnet (HA Core & Custom).","Auto: {0}","Programm (sensor)","Programmphase (sensor)","Restzeit (sensor)","Verstrichene Zeit (sensor)","Ein/Aus (switch)","Start-Taste (button)","Stopp-Taste (button)","Pause-Taste (button)","Türkontakt (binary_sensor)","Energieverbrauch (sensor)","Energieprognose % (sensor)","Schleuderdrehzahl (sensor)","Zieltemperatur (sensor)","Wasserverbrauch (sensor)","Wasserprognose % (sensor)","TwinDos Phase 1 % (sensor)","TwinDos Phase 2 % (sensor)","Trockenstufe (sensor)","Störung (binary_sensor)","Hinweis / Filter (binary_sensor)"]
 };
 
 const I18N = Object.fromEntries(
@@ -557,13 +559,19 @@ function resolveApplianceEntities(hass, config = {}) {
 }
 
 function detectApplianceType(hass, baseEntity, configuredType) {
-  if (configuredType === "washer" || configuredType === "dryer") return configuredType;
+  if (configuredType === "washer" || configuredType === "dryer" || configuredType === "washer_dryer") {
+    return configuredType;
+  }
   const res = resolveApplianceEntities(hass, { entity: baseEntity });
   const has = (id) => Boolean(id && (hass?.states?.[id] || hass?.entities?.[id]));
-  if (has(res.drying_step) && !has(res.water) && !has(res.speed)) return "dryer";
-  if (has(res.water) || has(res.speed) || has(res.td1)) return "washer";
+  const hasDry = has(res.drying_step);
+  const hasWash = has(res.water) || has(res.speed) || has(res.td1);
+  if (hasDry && hasWash) return "washer_dryer";
+  if (hasDry) return "dryer";
+  if (hasWash) return "washer";
   const devId = hass?.entities?.[baseEntity]?.device_id;
   const hint = `${baseEntity || ""} ${hass?.devices?.[devId]?.model || ""}`.toLowerCase();
+  if (/washer_dryer|washer-dryer|waschtrockner|s_sushkoi|wt1\b/i.test(hint)) return "washer_dryer";
   return /dryer|trockner|sushil|t1\b|tw[a-z0-9]/i.test(hint) ? "dryer" : "washer";
 }
 
@@ -599,12 +607,13 @@ function resolveApplianceTitle(hass, stateObj, config, lang, applianceType, cust
     title = parentLabel && devLabel ? `${parentLabel} ${devLabel}` : devLabel || parentLabel;
   }
   if (!title) {
-    title = tr(
-      lang,
-      applianceType === "dryer" ? "ui.dryer_default_title" : "ui.washer_default_title",
-      [],
-      customPack
-    );
+    const defKey =
+      applianceType === "dryer"
+        ? "ui.dryer_default_title"
+        : applianceType === "washer_dryer"
+          ? "ui.washer_dryer_default_title"
+          : "ui.washer_default_title";
+    title = tr(lang, defKey, [], customPack);
   }
   return { title, areaName };
 }
@@ -1548,6 +1557,9 @@ class MieleApplianceCard extends HTMLElement {
     const { lang, customPack } = this._getLangAndPack();
     const applianceType = detectApplianceType(hass, this.config.entity, this.config.appliance_type);
     const isDryer = applianceType === "dryer";
+    const isCombo = applianceType === "washer_dryer";
+    const supportsWash = !isDryer;
+    const supportsDry = isDryer || isCombo;
     const accent = String(this.config.theme_color || "#ff8c00");
 
     this._syncBodyImage(applianceType);
@@ -1569,7 +1581,7 @@ class MieleApplianceCard extends HTMLElement {
 
     const probOn = states[this.entities.problem]?.state === "on";
     const notifOn = states[this.entities.notification]?.state === "on";
-    const hasAlert = !isPreviewEmpty && !missingEntity && (probOn || (isDryer && isOn && notifOn));
+    const hasAlert = !isPreviewEmpty && !missingEntity && (probOn || (supportsDry && isOn && notifOn));
     const alertText = probOn
       ? tr(lang, "ui.problem_alert", [], customPack)
       : tr(lang, "ui.clean_filter", [], customPack);
@@ -1653,7 +1665,7 @@ class MieleApplianceCard extends HTMLElement {
     let tempColor = "#cbd5e1";
     let dryingText = "";
 
-    if (!isDryer) {
+    if (supportsWash) {
       const spRaw = states[this.entities.speed]?.state;
       if (isPreviewEmpty) {
         speedText = `1400 ${tr(lang, "unit.rpm", [], customPack)}`;
@@ -1675,20 +1687,26 @@ class MieleApplianceCard extends HTMLElement {
           tempText = String(tmpRaw);
         }
       }
-    } else {
+    }
+    if (supportsDry) {
       const dsObj = states[this.entities.drying_step];
-      if (isPreviewEmpty) {
+      if (isPreviewEmpty && isDryer) {
         dryingText = tr(lang, "state.normal", [], customPack);
       } else if (isOn && dsObj && !isInvalidState(dsObj.state)) {
         dryingText = formatTranslatedState(hass, dsObj, lang, this.config.lang, customPack);
       }
     }
 
+    const phaseLow = String(phaseObj?.state || "").toLowerCase();
+    const isDryingNow =
+      isDryer ||
+      (isCombo && (Boolean(dryingText) || phaseLow === "drying" || phaseLow === "cooling_down" || phaseLow === "anti_crease"));
+
     // Update Compact Tile
     const cmpCirc = 2 * Math.PI * 19;
     e.cmpRingFg.style.strokeDasharray = `${cmpCirc}`;
     e.cmpRingFg.style.strokeDashoffset = String(isOn ? cmpCirc - prog * cmpCirc : cmpCirc);
-    e.cmpIcon.setAttribute("icon", isDryer ? "mdi:tumble-dryer" : "mdi:washing-machine");
+    e.cmpIcon.setAttribute("icon", isDryingNow ? "mdi:tumble-dryer" : "mdi:washing-machine");
     e.cmpIcon.style.color = missingEntity ? "#ef4444" : isOn ? accent : "inherit";
     setNodeText(e.cmpTitle, title);
     setNodeText(e.cmpArea, areaName);
@@ -1703,7 +1721,9 @@ class MieleApplianceCard extends HTMLElement {
     e.cmpTimeChip.hidden = !remText || remText === "-";
     setNodeText(e.cmpTimeChip, remText);
 
-    const extraChipText = isDryer ? dryingText : [tempText, speedText].filter(Boolean).join(" · ");
+    const extraChipText = isDryer
+      ? dryingText
+      : [tempText, speedText, dryingText].filter(Boolean).join(" · ");
     e.cmpExtraChip.hidden = !extraChipText;
     setNodeText(e.cmpExtraChip, extraChipText);
 
@@ -1733,17 +1753,17 @@ class MieleApplianceCard extends HTMLElement {
     e.phaseBtn.hidden = !phaseText;
 
     setNodeText(e.speedBtn, speedText);
-    e.speedBtn.hidden = isDryer || !speedText;
+    e.speedBtn.hidden = !supportsWash || !speedText;
 
     setNodeText(e.programBtn, programText);
     e.programBtn.hidden = !programText;
 
     setNodeText(e.tempVal, tempText);
     e.tempVal.style.color = tempColor;
-    e.tempBtn.hidden = isDryer || !tempText;
+    e.tempBtn.hidden = !supportsWash || !tempText;
 
     setNodeText(e.dryingBtn, dryingText);
-    e.dryingBtn.hidden = !isDryer || !dryingText;
+    e.dryingBtn.hidden = !supportsDry || !dryingText;
 
     setNodeText(e.remBtn, remText);
     e.remBtn.hidden = !remText;
@@ -1802,7 +1822,9 @@ class MieleApplianceCard extends HTMLElement {
 
       const td1Obj = states[this.entities.td1];
       const td2Obj = states[this.entities.td2];
-      if (isPreviewEmpty || td1Obj || td2Obj) {
+      const td1Avail = Boolean(td1Obj && td1Obj.state !== "unavailable");
+      const td2Avail = Boolean(td2Obj && td2Obj.state !== "unavailable");
+      if (isPreviewEmpty || td1Avail || td2Avail) {
         e.twindosWrap.hidden = false;
         setNodeText(e.td1Lbl, tr(lang, "ui.phase1", [], customPack));
         setNodeText(e.td2Lbl, tr(lang, "ui.phase2", [], customPack));
@@ -2022,6 +2044,7 @@ class MieleApplianceCardEditor extends HTMLElement {
       `<option value="auto" data-ref="optTypeAuto"></option>` +
       `<option value="washer" data-ref="optTypeWasher"></option>` +
       `<option value="dryer" data-ref="optTypeDryer"></option>` +
+      `<option value="washer_dryer" data-ref="optTypeWasherDryer"></option>` +
       `</select></div>` +
       `<div class="ed-field"><label data-ref="lblMode"></label><select data-cfg="display_mode">` +
       `<option value="full" data-ref="optModeFull"></option>` +
@@ -2165,6 +2188,7 @@ class MieleApplianceCardEditor extends HTMLElement {
     setNodeText(e.optTypeAuto, tr(lang, "editor.type_auto"));
     setNodeText(e.optTypeWasher, tr(lang, "editor.type_washer"));
     setNodeText(e.optTypeDryer, tr(lang, "editor.type_dryer"));
+    setNodeText(e.optTypeWasherDryer, tr(lang, "editor.type_washer_dryer"));
     setNodeText(e.lblMode, tr(lang, "editor.display_mode"));
     setNodeText(e.optModeFull, tr(lang, "editor.mode_full"));
     setNodeText(e.optModeCompact, tr(lang, "editor.mode_compact"));
