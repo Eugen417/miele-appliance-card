@@ -111,7 +111,7 @@ function loadCardSandbox() {
   vm.createContext(ctx);
   vm.runInContext(
     CARD_SOURCE +
-      "\n;globalThis.__MIELE = { CARD_VERSION, I18N_KEYS, I18N, resolveLang, normalizeCustomLocaleUrl, sanitizeImageUrl, buildImageCandidates, resolveApplianceEntities, detectApplianceType, resolveApplianceTitle, formatTranslatedState, formatRemainingDuration, computeTemperatureColor, computeForecastColor, computeFittedStageWidth, hasWatchedStatesChanged, captureWatchedSnapshot, isMieleApplianceStatusEntity, MieleApplianceCard, MieleApplianceCardEditor };",
+      "\n;globalThis.__MIELE = { CARD_VERSION, I18N_KEYS, I18N, resolveLang, normalizeCustomLocaleUrl, sanitizeImageUrl, buildImageCandidates, resolveApplianceEntities, detectApplianceType, resolveApplianceTitle, formatTranslatedState, formatRemainingDuration, formatFinishClock, formatMetricNumber, computeTemperatureColor, computeForecastColor, computeFittedStageWidth, hasWatchedStatesChanged, captureWatchedSnapshot, isMieleApplianceStatusEntity, MieleApplianceCard, MieleApplianceCardEditor };",
     ctx
   );
   return ctx;
@@ -410,5 +410,66 @@ test("12. Washer-Dryer combo (WT1) auto-detection, drying_step + wash sensors, n
   assert.equal(card._els.twindosWrap.hidden, true);
   assert.equal(card._els.alertBtn.hidden, false);
   assert.equal(card._els.cmpIcon.getAttribute("icon"), "mdi:tumble-dryer");
+});
+
+test("13. Core button/switch availability, MobileStart guard, delayed start_in, finish clock & metric rounding", () => {
+  assert.equal(M.formatMetricNumber("18.49", 0), "18");
+  assert.equal(M.formatMetricNumber("0.4500001", 1), "0.5");
+  assert.equal(M.formatMetricNumber("2.00", 1), "2");
+  assert.equal(M.formatTranslatedState({}, { state: "custom_program_7" }, "ru", "ru"), "Своя программа 7");
+  assert.ok(M.formatFinishClock({ state: "2026-12-28T15:45:00Z" }, "ru").includes(":"));
+
+  const calls = [];
+  const hass = {
+    language: "ru",
+    entities: {
+      "sensor.w1": { entity_id: "sensor.w1", device_id: "d1", platform: "miele", translation_key: "status" },
+      "sensor.w1_start_in": { entity_id: "sensor.w1_start_in", device_id: "d1", platform: "miele", translation_key: "start_time" },
+      "sensor.w1_ef": { entity_id: "sensor.w1_ef", device_id: "d1", platform: "miele", translation_key: "energy_forecast" },
+      "switch.w1_pwr": { entity_id: "switch.w1_pwr", device_id: "d1", platform: "miele", translation_key: "power" },
+      "button.w1_start": { entity_id: "button.w1_start", device_id: "d1", platform: "miele", translation_key: "start" },
+      "button.w1_stop": { entity_id: "button.w1_stop", device_id: "d1", platform: "miele", translation_key: "stop" },
+      "button.w1_pause": { entity_id: "button.w1_pause", device_id: "d1", platform: "miele", translation_key: "pause" },
+      "binary_sensor.w1_ms": { entity_id: "binary_sensor.w1_ms", device_id: "d1", platform: "miele", translation_key: "mobile_start" }
+    },
+    devices: {},
+    areas: {},
+    states: {
+      "sensor.w1": { state: "waiting_to_start" },
+      "sensor.w1_start_in": { state: "90", attributes: { unit_of_measurement: "min" } },
+      "sensor.w1_ef": { state: "66.66666667" },
+      "switch.w1_pwr": { state: "unavailable" },
+      "button.w1_start": { state: "unavailable" },
+      "button.w1_stop": { state: "unavailable" },
+      "button.w1_pause": { state: "unknown" },
+      "binary_sensor.w1_ms": { state: "off" }
+    },
+    callService: (d, s, data) => calls.push({ d, s, data })
+  };
+
+  const card = new M.MieleApplianceCard();
+  card._showForecast = true;
+  card.setConfig({ entity: "sensor.w1" });
+  card.hass = hass;
+
+  assert.equal(card._els.energyVal.textContent, "67%");
+  assert.equal(card._els.remBtn.textContent, "⏱ 1 ч 30 мин");
+  assert.equal(card._els.powerBtn.style.opacity, "0.45");
+  assert.equal(card._els.startBtn.style.opacity, "0.45");
+
+  // Power unavailable -> toast, no service call
+  card._els.powerBtn.click();
+  assert.equal(calls.length, 0);
+  assert.equal(card._els.toast.hidden, false);
+
+  // Start unavailable / MobileStart off -> toast, no service call
+  card._els.startBtn.click();
+  assert.equal(calls.length, 0);
+
+  // Running with stop unavailable & pause available -> presses pause
+  card.hass = { ...hass, states: { ...hass.states, "sensor.w1": { state: "in_use" } } };
+  card._els.startBtn.click();
+  assert.equal(calls.length, 1);
+  assert.deepEqual(toPlain(calls[0]), { d: "button", s: "press", data: { entity_id: "button.w1_pause" } });
 });
 
