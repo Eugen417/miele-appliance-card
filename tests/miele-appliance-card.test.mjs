@@ -454,6 +454,9 @@ test("13. Core button/switch availability, MobileStart guard, delayed start_in, 
 
   assert.equal(card._els.energyVal.textContent, "67%");
   assert.equal(card._els.remBtn.textContent, "⏱ 1 ч 30 мин");
+  assert.equal(card._els.remBtn.getAttribute("data-delayed"), "1");
+  assert.equal(card._els.ringFg.style.opacity, "0");
+  assert.ok(!CARD_SOURCE.includes("button.hit-btn"), "button.hit-btn specificity must not override accent colors");
   assert.equal(card._els.powerBtn.style.opacity, "0.45");
   assert.equal(card._els.startBtn.style.opacity, "0.45");
 

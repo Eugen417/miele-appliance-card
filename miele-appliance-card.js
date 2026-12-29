@@ -1,11 +1,11 @@
 /**
- * Miele Appliance Card v2.1.0b2
+ * Miele Appliance Card v2.1.0b3
  * Modern interactive Lovelace custom card for Miele W1 / T1 / WT1 washing & drying machines.
  * Compatible with Home Assistant 2026.9+ / 2026.12+ (Core Miele & Custom Miele integrations).
  * License: MIT | Author: Eugen417
  */
 
-const CARD_VERSION = "2.1.0b2";
+const CARD_VERSION = "2.1.0b3";
 const DEFAULT_IMG_RATIO = 769 / 1100;
 const REPO_DOC_URL = "https://github.com/Eugen417/miele-appliance-card";
 const RAW_WASHER_FALLBACK = "https://raw.githubusercontent.com/Eugen417/miele-appliance-card/main/washer.webp";
@@ -977,11 +977,11 @@ const CARD_CSS_BASE = `
     box-shadow: var(--ha-card-box-shadow, none);
     color: var(--primary-text-color);
   }
-  button.hit-btn {
+  .hit-btn {
     appearance: none; -webkit-appearance: none; background: none; border: none;
     padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; outline: none;
   }
-  button.hit-btn:focus-visible {
+  .hit-btn:focus-visible {
     outline: 2px solid var(--miele-accent, #ff8c00); outline-offset: 3px; border-radius: 8px;
   }
   [hidden] { display: none !important; }
@@ -1067,10 +1067,22 @@ const CARD_CSS_BASE = `
 
 const CARD_CSS = CARD_CSS_BASE + `
   .remaining-time {
-    top: var(--miele-power-y, 5.5%); left: calc(var(--miele-drum-x, 50%) - 2%);
-    color: #ff8c00; font-weight: 700; white-space: nowrap; text-shadow: 1px 1px 3px #000;
-    font-size: clamp(7px, calc(var(--miele-stage-px, 360px) * 0.041 * var(--miele-text-scale, 1)), 40px);
-    max-width: 28%; overflow: hidden; text-overflow: ellipsis;
+    top: var(--miele-power-y, 5.5%); left: calc(var(--miele-drum-x, 50%) - 1%);
+    color: #ff9f1a; font-weight: 700; white-space: nowrap;
+    background: rgba(8, 12, 20, 0.94);
+    border: 1px solid rgba(255, 159, 26, 0.55);
+    border-radius: 8px;
+    padding-block: calc(var(--miele-stage-px, 360px) * 0.008);
+    padding-inline: calc(var(--miele-stage-px, 360px) * 0.026);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    font-size: clamp(8px, calc(var(--miele-stage-px, 360px) * 0.041 * var(--miele-text-scale, 1)), 40px);
+    max-width: 34%; overflow: hidden; text-overflow: ellipsis;
+    z-index: 3;
+  }
+  .remaining-time[data-delayed="1"] {
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.65);
   }
   .btn-startstop {
     top: var(--miele-start-y, 5.5%); left: var(--miele-start-x, 61%);
@@ -1827,6 +1839,7 @@ class MieleApplianceCard extends HTMLElement {
     const cmpCirc = 2 * Math.PI * 19;
     e.cmpRingFg.style.strokeDasharray = `${cmpCirc}`;
     e.cmpRingFg.style.strokeDashoffset = String(isOn ? cmpCirc - prog * cmpCirc : cmpCirc);
+    e.cmpRingFg.style.opacity = isOn && prog > 0.005 ? "1" : "0";
     e.cmpIcon.setAttribute("icon", isDryingNow ? "mdi:tumble-dryer" : "mdi:washing-machine");
     e.cmpIcon.style.color = missingEntity ? "#ef4444" : isOn ? accent : "inherit";
     setNodeText(e.cmpTitle, title);
@@ -1872,6 +1885,7 @@ class MieleApplianceCard extends HTMLElement {
     e.ringSvg.hidden = !isOn;
     e.ringFg.style.strokeDasharray = `${fullCirc}`;
     e.ringFg.style.strokeDashoffset = String(fullCirc - prog * fullCirc);
+    e.ringFg.style.opacity = prog > 0.005 ? "1" : "0";
 
     e.drumBackdropBtn.setAttribute("aria-label", openDetailsLabel);
     setNodeText(e.phaseBtn, phaseText);
@@ -1891,7 +1905,8 @@ class MieleApplianceCard extends HTMLElement {
     e.dryingBtn.hidden = !supportsDry || !dryingText;
 
     setNodeText(e.remBtn, remText);
-    e.remBtn.hidden = !remText;
+    e.remBtn.hidden = !remText || remText === "-";
+    e.remBtn.setAttribute("data-delayed", startInText ? "1" : "0");
     if (startInText) {
       e.remBtn.setAttribute("title", tr(lang, "ui.starts_in", [startInText], customPack));
     } else if (finishClock) {
