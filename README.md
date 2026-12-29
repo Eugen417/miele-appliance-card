@@ -1,9 +1,9 @@
-# 🧺 Miele Appliance Card `v2.1.0b3`
+# 🧺 Miele Appliance Card `v2.1.0`
 
 <!-- ha-marketplace:exclude-start -->
 <p align="left">
   <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="badges/hacs.svg" alt="MARKETPLACE / HACS: CUSTOM" height="28"></a>
-  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.1.0B3" height="28"></a>
+  <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="badges/release.svg" alt="RELEASE: V2.1.0" height="28"></a>
   <a href="https://www.home-assistant.io/"><img src="badges/home_assistant.svg" alt="HOME ASSISTANT: 2026.9+" height="28"></a>
   <a href="https://www.home-assistant.io/integrations/miele/"><img src="badges/miele.svg" alt="MIELE: CORE & CUSTOM" height="28"></a>
   <a href="https://github.com/Eugen417/miele-appliance-card/releases"><img src="https://img.shields.io/github/downloads/Eugen417/miele-appliance-card/total?style=for-the-badge&label=DOWNLOADS&color=2EA44F" alt="Downloads" height="28"></a>
@@ -30,7 +30,7 @@
 
 ## 🇷🇺 Русский
 
-Интерактивная карточка для стиральных и сушильных машин **Miele (серии W1 / T1)** в **Home Assistant 2026.9+** с полным визуальным редактором настроек.
+Интерактивная карточка для стиральных, сушильных и комбинированных стирально-сушильных машин **Miele (серии W1 / T1 / WT1)** в **Home Assistant 2026.9+** с полным визуальным редактором настроек.
 
 Поддерживает как официальную встроенную интеграцию **[Miele](https://www.home-assistant.io/integrations/miele/)** из ядра Home Assistant, так и кастомную интеграцию `miele` — все датчики, уровни TwinDos и кнопки запуска/остановки привязываются к выбранному прибору автоматически, независимо от языка интерфейса.
 
@@ -62,7 +62,7 @@
 
 ## 🇬🇧 English
 
-Interactive dashboard card for **Miele W1 / T1** washing machines and tumble dryers in **Home Assistant 2026.9+** with a full visual configuration editor.
+Interactive dashboard card for **Miele W1 / T1 / WT1** washing machines, tumble dryers, and washer-dryer combos in **Home Assistant 2026.9+** with a full visual configuration editor.
 
 Works out of the box with both the official core **[Miele](https://www.home-assistant.io/integrations/miele/)** integration and the custom `miele` integration — all sensors, TwinDos levels, and Start / Stop / Pause / Power controls are matched to the selected device automatically regardless of your interface language.
 
